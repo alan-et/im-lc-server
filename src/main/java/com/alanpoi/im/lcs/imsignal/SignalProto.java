@@ -14229,6 +14229,25 @@ public final class SignalProto {
      */
     com.google.protobuf.ByteString
         getMessageIdBytes();
+
+    /**
+     * <pre>
+     *已读人数；-2 表示不统计已读
+     * </pre>
+     *
+     * <code>optional int32 readPersonCount = 3;</code>
+     * @return Whether the readPersonCount field is set.
+     */
+    boolean hasReadPersonCount();
+    /**
+     * <pre>
+     *已读人数；-2 表示不统计已读
+     * </pre>
+     *
+     * <code>optional int32 readPersonCount = 3;</code>
+     * @return The readPersonCount.
+     */
+    int getReadPersonCount();
   }
   /**
    * Protobuf type {@code im.SendMsgRes}
@@ -14348,6 +14367,33 @@ public final class SignalProto {
       }
     }
 
+    public static final int READPERSONCOUNT_FIELD_NUMBER = 3;
+    private int readPersonCount_ = 0;
+    /**
+     * <pre>
+     *已读人数；-2 表示不统计已读
+     * </pre>
+     *
+     * <code>optional int32 readPersonCount = 3;</code>
+     * @return Whether the readPersonCount field is set.
+     */
+    @java.lang.Override
+    public boolean hasReadPersonCount() {
+      return ((bitField0_ & 0x00000004) != 0);
+    }
+    /**
+     * <pre>
+     *已读人数；-2 表示不统计已读
+     * </pre>
+     *
+     * <code>optional int32 readPersonCount = 3;</code>
+     * @return The readPersonCount.
+     */
+    @java.lang.Override
+    public int getReadPersonCount() {
+      return readPersonCount_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -14376,6 +14422,9 @@ public final class SignalProto {
       if (((bitField0_ & 0x00000002) != 0)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 2, messageId_);
       }
+      if (((bitField0_ & 0x00000004) != 0)) {
+        output.writeInt32(3, readPersonCount_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -14391,6 +14440,10 @@ public final class SignalProto {
       }
       if (((bitField0_ & 0x00000002) != 0)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, messageId_);
+      }
+      if (((bitField0_ & 0x00000004) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, readPersonCount_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -14416,6 +14469,11 @@ public final class SignalProto {
         if (!getMessageId()
             .equals(other.getMessageId())) return false;
       }
+      if (hasReadPersonCount() != other.hasReadPersonCount()) return false;
+      if (hasReadPersonCount()) {
+        if (getReadPersonCount()
+            != other.getReadPersonCount()) return false;
+      }
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -14434,6 +14492,10 @@ public final class SignalProto {
       if (hasMessageId()) {
         hash = (37 * hash) + MESSAGEID_FIELD_NUMBER;
         hash = (53 * hash) + getMessageId().hashCode();
+      }
+      if (hasReadPersonCount()) {
+        hash = (37 * hash) + READPERSONCOUNT_FIELD_NUMBER;
+        hash = (53 * hash) + getReadPersonCount();
       }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
@@ -14566,6 +14628,7 @@ public final class SignalProto {
         bitField0_ = 0;
         conversation_ = 1;
         messageId_ = "";
+        readPersonCount_ = 0;
         return this;
       }
 
@@ -14607,6 +14670,10 @@ public final class SignalProto {
         if (((from_bitField0_ & 0x00000002) != 0)) {
           result.messageId_ = messageId_;
           to_bitField0_ |= 0x00000002;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.readPersonCount_ = readPersonCount_;
+          to_bitField0_ |= 0x00000004;
         }
         result.bitField0_ |= to_bitField0_;
       }
@@ -14663,6 +14730,9 @@ public final class SignalProto {
           bitField0_ |= 0x00000002;
           onChanged();
         }
+        if (other.hasReadPersonCount()) {
+          setReadPersonCount(other.getReadPersonCount());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -14712,6 +14782,11 @@ public final class SignalProto {
                 bitField0_ |= 0x00000002;
                 break;
               } // case 18
+              case 24: {
+                readPersonCount_ = input.readInt32();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 24
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -14863,6 +14938,62 @@ public final class SignalProto {
         if (value == null) { throw new NullPointerException(); }
         messageId_ = value;
         bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      private int readPersonCount_ ;
+      /**
+       * <pre>
+       *已读人数；-2 表示不统计已读
+       * </pre>
+       *
+       * <code>optional int32 readPersonCount = 3;</code>
+       * @return Whether the readPersonCount field is set.
+       */
+      @java.lang.Override
+      public boolean hasReadPersonCount() {
+        return ((bitField0_ & 0x00000004) != 0);
+      }
+      /**
+       * <pre>
+       *已读人数；-2 表示不统计已读
+       * </pre>
+       *
+       * <code>optional int32 readPersonCount = 3;</code>
+       * @return The readPersonCount.
+       */
+      @java.lang.Override
+      public int getReadPersonCount() {
+        return readPersonCount_;
+      }
+      /**
+       * <pre>
+       *已读人数；-2 表示不统计已读
+       * </pre>
+       *
+       * <code>optional int32 readPersonCount = 3;</code>
+       * @param value The readPersonCount to set.
+       * @return This builder for chaining.
+       */
+      public Builder setReadPersonCount(int value) {
+        
+        readPersonCount_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       *已读人数；-2 表示不统计已读
+       * </pre>
+       *
+       * <code>optional int32 readPersonCount = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearReadPersonCount() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        readPersonCount_ = 0;
         onChanged();
         return this;
       }
@@ -33835,71 +33966,72 @@ public final class SignalProto {
       "(\t\022\n\n\002to\030\003 \002(\t\022\023\n\013contentType\030\004 \002(\t\022\017\n\007c" +
       "ontent\030\005 \002(\t\022\023\n\013clientMsgId\030\006 \002(\t\022\022\n\ncus" +
       "tomInfo\030\007 \001(\t\022\024\n\014idempotentId\030\010 \001(\t\022\020\n\010f" +
-      "romName\030\t \001(\t\"K\n\nSendMsgRes\022*\n\014conversat" +
+      "romName\030\t \001(\t\"d\n\nSendMsgRes\022*\n\014conversat" +
       "ion\030\001 \002(\0162\024.im.ConversationType\022\021\n\tmessa" +
-      "geId\030\002 \002(\t\"j\n\014NewMsgSignal\022(\n\007signals\030\001 " +
-      "\003(\0132\027.im.NewMsgSignal.MsgSig\0320\n\006MsgSig\022\021" +
-      "\n\tmessageId\030\001 \002(\t\022\023\n\013unreadCount\030\002 \002(\005\"\340" +
-      "\001\n\rMsgBodySignal\022\021\n\tmessageId\030\001 \002(\t\022\013\n\003s" +
-      "eq\030\002 \002(\003\022\"\n\004type\030\003 \002(\0162\024.im.Conversation" +
-      "Type\022\014\n\004from\030\004 \002(\t\022\020\n\010fromName\030\005 \001(\t\022\n\n\002" +
-      "to\030\006 \001(\t\022\023\n\013contentType\030\007 \001(\t\022\017\n\007content" +
-      "\030\010 \001(\t\022\020\n\010sendTime\030\t \001(\003\022\023\n\013clientMsgId\030" +
-      "\n \001(\t\022\022\n\ncustomInfo\030\013 \001(\t\"#\n\016GroupChange" +
-      "Sig\022\021\n\tgroupList\030\001 \003(\t\"T\n\017MemberChangeSi" +
-      "g\022\017\n\007groupId\030\001 \002(\t\022\016\n\006enters\030\002 \003(\t\022\016\n\006le" +
-      "aves\030\003 \003(\t\022\020\n\010kickouts\030\004 \003(\t\"#\n\016MessageR" +
-      "eadSig\022\021\n\tmessageId\030\001 \002(\t\"%\n\020MessageRepe" +
-      "alSig\022\021\n\tmessageId\030\001 \002(\t\"4\n\021DisbandedGro" +
-      "upSig\022\017\n\007groupId\030\001 \002(\t\022\016\n\006userId\030\002 \002(\t\"4" +
-      "\n\020TransferGroupSig\022\017\n\007groupId\030\001 \002(\t\022\017\n\007n" +
-      "ewOwer\030\002 \002(\t\">\n\016MessagePushSig\022\r\n\005title\030" +
-      "\001 \002(\t\022\014\n\004desc\030\002 \002(\t\022\017\n\007content\030\003 \002(\t\"5\n\016" +
-      "UserProcessSig\022\024\n\014processState\030\001 \002(\005\022\r\n\005" +
-      "badge\030\002 \001(\005\" \n\013BindUserSig\022\021\n\toperation\030" +
-      "\001 \002(\005\"*\n\nOfflineMsg\022\014\n\004code\030\001 \002(\005\022\016\n\006rea" +
-      "son\030\002 \001(\t\"\027\n\007BusiSig\022\014\n\004data\030\001 \002(\t\"s\n\rCo" +
-      "nvMultiSync\022\021\n\tsessionId\030\001 \002(\t\022\026\n\016readed" +
-      "Position\030\002 \001(\t\022\022\n\nmuteNotify\030\003 \001(\005\022\017\n\007co" +
-      "nvTop\030\004 \001(\005\022\022\n\ndeleteConv\030\005 \001(\005\"2\n\rFaceM" +
-      "ultiSync\022\023\n\013faceGroupId\030\001 \002(\t\022\014\n\004type\030\002 " +
-      "\002(\t\"(\n\nOthBusiSig\022\014\n\004code\030\001 \002(\005\022\014\n\004data\030" +
-      "\002 \002(\t\"=\n\017CountMsgReadSig\022\021\n\tmessageId\030\001 " +
-      "\002(\t\022\027\n\017readPersonCount\030\002 \002(\005\"\210\002\n\nCallSig" +
-      "nal\022\016\n\006callId\030\001 \002(\t\022\014\n\004type\030\002 \002(\005\022\022\n\nfro" +
-      "mUserId\030\003 \002(\t\022\024\n\014fromUsername\030\004 \001(\t\022\024\n\014f" +
-      "romUserIcon\030\005 \001(\t\022\020\n\010toUserId\030\006 \001(\t\022\021\n\tt" +
-      "oUserIds\030\007 \003(\t\022\017\n\007groupId\030\010 \001(\t\022\021\n\tmedia" +
-      "Type\030\t \001(\t\022\014\n\004mode\030\n \001(\t\022\020\n\010roomName\030\013 \001" +
-      "(\t\022\017\n\007payload\030\014 \001(\t\022\017\n\007members\030\r \003(\t\022\021\n\t" +
-      "timestamp\030\016 \001(\003*\352\003\n\003Cmd\022\r\n\tBIND_USER\020\001\022\023" +
-      "\n\rBIND_USER_RES\020\201\200\002\022\021\n\rTOKEN_INVALID\020\002\022\027" +
-      "\n\023REPORT_USER_PROCESS\020\003\022\035\n\027REPORT_USER_P" +
-      "ROCESS_RES\020\203\200\002\022\013\n\007OFFLINE\020\004\022\r\n\010SEND_MSG\020" +
-      "\201\004\022\022\n\014SEND_MSG_RES\020\201\204\002\022\017\n\nMSG_REPEAL\020\202\004\022" +
-      "\022\n\rMSG_TRANSPOND\020\203\004\022\017\n\nNEW_MSGSIG\020\204\004\022\021\n\014" +
-      "MSG_BODY_SIG\020\205\004\022\r\n\010MSG_READ\020\207\004\022\r\n\010PUSH_M" +
-      "SG\020\210\004\022\026\n\021SUB_MSG_CHANGESIG\020\211\004\022\021\n\014GROUP_C" +
-      "HANGE\020\201\002\022\030\n\023GROUP_MEMBER_CHANGE\020\202\002\022\024\n\017DI" +
-      "SBANDED_GROUP\020\203\002\022\023\n\016TRANSFER_GROUP\020\204\002\022\024\n" +
-      "\017CONV_MULTI_SYNC\020\205\002\022\023\n\016COUNT_MSG_READ\020\220\004" +
-      "\022\t\n\004BUSI\020\201\006\022\024\n\017FACE_MULTI_SYNC\020\201\010\022\017\n\nOTH" +
-      "ER_BUSI\020\201\n\022\020\n\013CALL_SIGNAL\020\202\n*L\n\nClientTy" +
-      "pe\022\007\n\003ALL\020\000\022\n\n\006IPHONE\020\001\022\010\n\004IPAD\020\002\022\014\n\007AND" +
-      "ROID\020\201\002\022\007\n\002PC\020\201\004\022\010\n\003WEB\020\201\006*{\n\020Conversati" +
-      "onType\022\010\n\004PAIR\020\001\022\t\n\005MULTI\020\002\022\010\n\004SUBS\020\003\022\r\n" +
-      "\tFILE_ASST\020\004\022\016\n\nGROUP_ASST\020\005\022\r\n\tMAIL_ASS" +
-      "T\020\006\022\r\n\tGOTO_ASST\020\007\022\013\n\007MEETING\020\010*v\n\010Platf" +
-      "orm\022\007\n\003APP\020\000\022\006\n\002OA\020\001\022\013\n\007ALAN_PC\020\002\022\r\n\tAlA" +
-      "N_IPAD\020\004\022\020\n\014MERCHANT_WEB\020\005\022\020\n\014OPERATOR_W" +
-      "EB\020\006\022\007\n\003CRM\020\007\022\020\n\014MERCHANT_APP\020\010*\361\001\n\016Call" +
-      "SignalType\022\017\n\013CALL_INVITE\020\000\022\020\n\014CALL_RING" +
-      "ING\020\001\022\017\n\013CALL_ACCEPT\020\002\022\017\n\013CALL_REJECT\020\003\022" +
-      "\017\n\013CALL_CANCEL\020\004\022\r\n\tCALL_BUSY\020\005\022\017\n\013CALL_" +
-      "HANGUP\020\006\022\026\n\022CALL_MEMBER_JOINED\020\007\022\024\n\020CALL" +
-      "_MEMBER_LEFT\020\010\022\014\n\010CALL_END\020\t\022\016\n\nCALL_OFF" +
-      "ER\020\024\022\017\n\013CALL_ANSWER\020\025\022\014\n\010CALL_ICE\020\026B*\n\033c" +
-      "om.alanpoi.im.lcs.imsignalB\013SignalProto"
+      "geId\030\002 \002(\t\022\027\n\017readPersonCount\030\003 \001(\005\"j\n\014N" +
+      "ewMsgSignal\022(\n\007signals\030\001 \003(\0132\027.im.NewMsg" +
+      "Signal.MsgSig\0320\n\006MsgSig\022\021\n\tmessageId\030\001 \002" +
+      "(\t\022\023\n\013unreadCount\030\002 \002(\005\"\340\001\n\rMsgBodySigna" +
+      "l\022\021\n\tmessageId\030\001 \002(\t\022\013\n\003seq\030\002 \002(\003\022\"\n\004typ" +
+      "e\030\003 \002(\0162\024.im.ConversationType\022\014\n\004from\030\004 " +
+      "\002(\t\022\020\n\010fromName\030\005 \001(\t\022\n\n\002to\030\006 \001(\t\022\023\n\013con" +
+      "tentType\030\007 \001(\t\022\017\n\007content\030\010 \001(\t\022\020\n\010sendT" +
+      "ime\030\t \001(\003\022\023\n\013clientMsgId\030\n \001(\t\022\022\n\ncustom" +
+      "Info\030\013 \001(\t\"#\n\016GroupChangeSig\022\021\n\tgroupLis" +
+      "t\030\001 \003(\t\"T\n\017MemberChangeSig\022\017\n\007groupId\030\001 " +
+      "\002(\t\022\016\n\006enters\030\002 \003(\t\022\016\n\006leaves\030\003 \003(\t\022\020\n\010k" +
+      "ickouts\030\004 \003(\t\"#\n\016MessageReadSig\022\021\n\tmessa" +
+      "geId\030\001 \002(\t\"%\n\020MessageRepealSig\022\021\n\tmessag" +
+      "eId\030\001 \002(\t\"4\n\021DisbandedGroupSig\022\017\n\007groupI" +
+      "d\030\001 \002(\t\022\016\n\006userId\030\002 \002(\t\"4\n\020TransferGroup" +
+      "Sig\022\017\n\007groupId\030\001 \002(\t\022\017\n\007newOwer\030\002 \002(\t\">\n" +
+      "\016MessagePushSig\022\r\n\005title\030\001 \002(\t\022\014\n\004desc\030\002" +
+      " \002(\t\022\017\n\007content\030\003 \002(\t\"5\n\016UserProcessSig\022" +
+      "\024\n\014processState\030\001 \002(\005\022\r\n\005badge\030\002 \001(\005\" \n\013" +
+      "BindUserSig\022\021\n\toperation\030\001 \002(\005\"*\n\nOfflin" +
+      "eMsg\022\014\n\004code\030\001 \002(\005\022\016\n\006reason\030\002 \001(\t\"\027\n\007Bu" +
+      "siSig\022\014\n\004data\030\001 \002(\t\"s\n\rConvMultiSync\022\021\n\t" +
+      "sessionId\030\001 \002(\t\022\026\n\016readedPosition\030\002 \001(\t\022" +
+      "\022\n\nmuteNotify\030\003 \001(\005\022\017\n\007convTop\030\004 \001(\005\022\022\n\n" +
+      "deleteConv\030\005 \001(\005\"2\n\rFaceMultiSync\022\023\n\013fac" +
+      "eGroupId\030\001 \002(\t\022\014\n\004type\030\002 \002(\t\"(\n\nOthBusiS" +
+      "ig\022\014\n\004code\030\001 \002(\005\022\014\n\004data\030\002 \002(\t\"=\n\017CountM" +
+      "sgReadSig\022\021\n\tmessageId\030\001 \002(\t\022\027\n\017readPers" +
+      "onCount\030\002 \002(\005\"\210\002\n\nCallSignal\022\016\n\006callId\030\001" +
+      " \002(\t\022\014\n\004type\030\002 \002(\005\022\022\n\nfromUserId\030\003 \002(\t\022\024" +
+      "\n\014fromUsername\030\004 \001(\t\022\024\n\014fromUserIcon\030\005 \001" +
+      "(\t\022\020\n\010toUserId\030\006 \001(\t\022\021\n\ttoUserIds\030\007 \003(\t\022" +
+      "\017\n\007groupId\030\010 \001(\t\022\021\n\tmediaType\030\t \001(\t\022\014\n\004m" +
+      "ode\030\n \001(\t\022\020\n\010roomName\030\013 \001(\t\022\017\n\007payload\030\014" +
+      " \001(\t\022\017\n\007members\030\r \003(\t\022\021\n\ttimestamp\030\016 \001(\003" +
+      "*\352\003\n\003Cmd\022\r\n\tBIND_USER\020\001\022\023\n\rBIND_USER_RES" +
+      "\020\201\200\002\022\021\n\rTOKEN_INVALID\020\002\022\027\n\023REPORT_USER_P" +
+      "ROCESS\020\003\022\035\n\027REPORT_USER_PROCESS_RES\020\203\200\002\022" +
+      "\013\n\007OFFLINE\020\004\022\r\n\010SEND_MSG\020\201\004\022\022\n\014SEND_MSG_" +
+      "RES\020\201\204\002\022\017\n\nMSG_REPEAL\020\202\004\022\022\n\rMSG_TRANSPON" +
+      "D\020\203\004\022\017\n\nNEW_MSGSIG\020\204\004\022\021\n\014MSG_BODY_SIG\020\205\004" +
+      "\022\r\n\010MSG_READ\020\207\004\022\r\n\010PUSH_MSG\020\210\004\022\026\n\021SUB_MS" +
+      "G_CHANGESIG\020\211\004\022\021\n\014GROUP_CHANGE\020\201\002\022\030\n\023GRO" +
+      "UP_MEMBER_CHANGE\020\202\002\022\024\n\017DISBANDED_GROUP\020\203" +
+      "\002\022\023\n\016TRANSFER_GROUP\020\204\002\022\024\n\017CONV_MULTI_SYN" +
+      "C\020\205\002\022\023\n\016COUNT_MSG_READ\020\220\004\022\t\n\004BUSI\020\201\006\022\024\n\017" +
+      "FACE_MULTI_SYNC\020\201\010\022\017\n\nOTHER_BUSI\020\201\n\022\020\n\013C" +
+      "ALL_SIGNAL\020\202\n*L\n\nClientType\022\007\n\003ALL\020\000\022\n\n\006" +
+      "IPHONE\020\001\022\010\n\004IPAD\020\002\022\014\n\007ANDROID\020\201\002\022\007\n\002PC\020\201" +
+      "\004\022\010\n\003WEB\020\201\006*{\n\020ConversationType\022\010\n\004PAIR\020" +
+      "\001\022\t\n\005MULTI\020\002\022\010\n\004SUBS\020\003\022\r\n\tFILE_ASST\020\004\022\016\n" +
+      "\nGROUP_ASST\020\005\022\r\n\tMAIL_ASST\020\006\022\r\n\tGOTO_ASS" +
+      "T\020\007\022\013\n\007MEETING\020\010*v\n\010Platform\022\007\n\003APP\020\000\022\006\n" +
+      "\002OA\020\001\022\013\n\007ALAN_PC\020\002\022\r\n\tAlAN_IPAD\020\004\022\020\n\014MER" +
+      "CHANT_WEB\020\005\022\020\n\014OPERATOR_WEB\020\006\022\007\n\003CRM\020\007\022\020" +
+      "\n\014MERCHANT_APP\020\010*\361\001\n\016CallSignalType\022\017\n\013C" +
+      "ALL_INVITE\020\000\022\020\n\014CALL_RINGING\020\001\022\017\n\013CALL_A" +
+      "CCEPT\020\002\022\017\n\013CALL_REJECT\020\003\022\017\n\013CALL_CANCEL\020" +
+      "\004\022\r\n\tCALL_BUSY\020\005\022\017\n\013CALL_HANGUP\020\006\022\026\n\022CAL" +
+      "L_MEMBER_JOINED\020\007\022\024\n\020CALL_MEMBER_LEFT\020\010\022" +
+      "\014\n\010CALL_END\020\t\022\016\n\nCALL_OFFER\020\024\022\017\n\013CALL_AN" +
+      "SWER\020\025\022\014\n\010CALL_ICE\020\026B*\n\033com.alanpoi.im.l" +
+      "cs.imsignalB\013SignalProto"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -33988,7 +34120,7 @@ public final class SignalProto {
     internal_static_im_SendMsgRes_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_im_SendMsgRes_descriptor,
-        new java.lang.String[] { "Conversation", "MessageId", });
+        new java.lang.String[] { "Conversation", "MessageId", "ReadPersonCount", });
     internal_static_im_NewMsgSignal_descriptor =
       getDescriptor().getMessageTypes().get(11);
     internal_static_im_NewMsgSignal_fieldAccessorTable = new

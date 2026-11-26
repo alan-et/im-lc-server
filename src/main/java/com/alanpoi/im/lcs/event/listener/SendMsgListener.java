@@ -77,6 +77,7 @@ public class SendMsgListener {
             SignalProto.SendMsgRes res = SignalProto.SendMsgRes.newBuilder()
                     .setConversation(msg.getConversation())
                     .setMessageId(msgSendVO.getMessageId())
+                    .setReadPersonCount(msgSendVO.getReadPersonCount())
                     .build();
 
             return res;
@@ -120,6 +121,7 @@ public class SendMsgListener {
             return SignalProto.SendMsgRes.newBuilder()
                     .setConversation(SignalProto.ConversationType.MEETING)
                     .setMessageId(messageId == null ? "" : messageId)
+                    .setReadPersonCount(-2)
                     .build();
         } catch (SignalException e) {
             throw e;
